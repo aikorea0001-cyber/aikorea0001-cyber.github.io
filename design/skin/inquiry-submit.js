@@ -1,6 +1,6 @@
 (() => {
   /* GitHub Pages 판에서는 production/build_pages.py 가 Apps Script 웹 앱 주소를 넣는다. 비어 있으면 Node 서버의 /api/inquiries */
-  const APPS_SCRIPT = "";
+  const APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxqWdVn7CK0HB7vSBH24Kqbhh-fIwPxHZ07_cgj7USRZWnKeFEllqXJIyLkQU-xD0FJ/exec";
   const field = (form, name) => form.elements.namedItem(name)?.value.trim() || "";
   const base64 = file => new Promise((resolve, reject) => {
     const reader = new FileReader();
