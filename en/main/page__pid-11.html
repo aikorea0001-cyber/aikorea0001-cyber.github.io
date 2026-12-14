@@ -366,7 +366,24 @@ jQuery(document).ready(function() {
 		j$(".global_btn").slideToggle();
 	  });
 	});
-</script><img alt="Organization Chart" src="../img/org_chart_v3_en.jpg" style="max-width:100%; height:auto;">
+</script><style>
+.aik-org{max-width:1100px;margin:10px auto 50px;font-family:inherit;color:#222}
+.aik-org .b{display:block;text-align:center;padding:11px 8px;font-size:15px;line-height:1.35;border-radius:6px;word-break:keep-all}
+.aik-org .top{background:#1e3a8a;color:#fff;font-weight:700;font-size:17px;width:240px;margin:0 auto}
+.aik-org .side{display:grid;grid-template-columns:1fr 240px 1fr;align-items:center;margin:14px 0}
+.aik-org .side .b{border:1.5px solid #1e3a8a;background:#f3f6fd;color:#1e3a8a;font-weight:600;width:200px}
+.aik-org .side .l{justify-self:end;position:relative}.aik-org .side .r{justify-self:start;position:relative}
+.aik-org .side .line{height:100%;border-left:2px solid #c7cfdf;justify-self:center}
+.aik-org .vl{width:2px;height:18px;background:#c7cfdf;margin:0 auto}
+.aik-org .divs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:2px solid #c7cfdf;padding-top:18px;margin-top:0}
+.aik-org .div>.b{background:#2251d8;color:#fff;font-weight:700}
+.aik-org .sub{display:grid;gap:8px;margin-top:10px}
+.aik-org .sub2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.aik-org .grp>.b:first-child{border:1.5px solid #2251d8;color:#1e3a8a;font-weight:700;background:#fff}
+.aik-org .team{background:#f5f7fb;border:1px solid #e3e8f2;color:#333;margin-top:6px}
+@media(max-width:900px){.aik-org .divs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.aik-org .divs,.aik-org .sub2{grid-template-columns:1fr}.aik-org .side{grid-template-columns:1fr;gap:8px;justify-items:center}.aik-org .side .line{display:none}.aik-org .side .l,.aik-org .side .r{justify-self:center}}
+</style><div class="aik-org" role="img" aria-label="AI KOREA organization chart"><span class="b top">CEO</span><div class="side"><span class="b l">Safety &amp; Health Team</span><span class="line"></span><span class="b r">Management Advisor</span></div><span class="b top">President</span><div class="vl"></div><div class="divs"><div class="div"><span class="b">Knowledge Business Division</span><div class="sub2"><div class="grp"><span class="b">Logistics Automation</span><span class="b team">AMR Business</span><span class="b team">3D Vision Robot Care</span></div><div class="grp"><span class="b">R&amp;D Center</span><span class="b team">Research Team</span><span class="b team">Purchasing Team</span></div></div></div><div class="div"><span class="b">Construction Business Division</span><div class="sub"><div class="grp"><span class="b">High-Tech Business Division</span><span class="b team">Manufacturing Technology Team</span><span class="b team">Design Team</span><span class="b team">Control Team</span><span class="b team">Construction Management Team</span><span class="b team">Fire Protection Team</span><span class="b team">Sales Team</span></div></div></div><div class="div"><span class="b">Overseas Subsidiaries</span><div class="sub"><span class="b team">AIK Hungary</span><span class="b team">AIK Poland</span><span class="b team">AIU U.S.A.</span></div></div><div class="div"><span class="b">Management Planning HQ</span><div class="sub"><span class="b team">Management Support Team</span><span class="b team">Finance Team</span><span class="b team">Disclosure &amp; IR</span></div></div></div></div>
 							</div><!-- p_content_box End -->
 			<div class="clear"></div>
 		</div><!-- contents End -->

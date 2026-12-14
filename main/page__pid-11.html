@@ -322,7 +322,24 @@ jQuery(document).ready(function() {
 		j$(".global_btn").slideToggle();
 	  });
 	});
-</script><img alt="조직도" src="../wysiwyg/PEG/org_chart_v2.jpg" style="max-width:100%; height:auto;">
+</script><style>
+.aik-org{max-width:1100px;margin:10px auto 50px;font-family:inherit;color:#222}
+.aik-org .b{display:block;text-align:center;padding:11px 8px;font-size:15px;line-height:1.35;border-radius:6px;word-break:keep-all}
+.aik-org .top{background:#1e3a8a;color:#fff;font-weight:700;font-size:17px;width:240px;margin:0 auto}
+.aik-org .side{display:grid;grid-template-columns:1fr 240px 1fr;align-items:center;margin:14px 0}
+.aik-org .side .b{border:1.5px solid #1e3a8a;background:#f3f6fd;color:#1e3a8a;font-weight:600;width:200px}
+.aik-org .side .l{justify-self:end;position:relative}.aik-org .side .r{justify-self:start;position:relative}
+.aik-org .side .line{height:100%;border-left:2px solid #c7cfdf;justify-self:center}
+.aik-org .vl{width:2px;height:18px;background:#c7cfdf;margin:0 auto}
+.aik-org .divs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:2px solid #c7cfdf;padding-top:18px;margin-top:0}
+.aik-org .div>.b{background:#2251d8;color:#fff;font-weight:700}
+.aik-org .sub{display:grid;gap:8px;margin-top:10px}
+.aik-org .sub2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.aik-org .grp>.b:first-child{border:1.5px solid #2251d8;color:#1e3a8a;font-weight:700;background:#fff}
+.aik-org .team{background:#f5f7fb;border:1px solid #e3e8f2;color:#333;margin-top:6px}
+@media(max-width:900px){.aik-org .divs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.aik-org .divs,.aik-org .sub2{grid-template-columns:1fr}.aik-org .side{grid-template-columns:1fr;gap:8px;justify-items:center}.aik-org .side .line{display:none}.aik-org .side .l,.aik-org .side .r{justify-self:center}}
+</style><div class="aik-org" role="img" aria-label="에이아이코리아 조직도"><span class="b top">대표이사</span><div class="side"><span class="b l">안전보건팀</span><span class="line"></span><span class="b r">경영고문</span></div><span class="b top">사장</span><div class="vl"></div><div class="divs"><div class="div"><span class="b">지식사업부</span><div class="sub2"><div class="grp"><span class="b">물류자동화</span><span class="b team">AMR 사업</span><span class="b team">3D Vision 로봇케어</span></div><div class="grp"><span class="b">기술연구소</span><span class="b team">연구팀</span><span class="b team">구매팀</span></div></div></div><div class="div"><span class="b">건설사업부문</span><div class="sub"><div class="grp"><span class="b">하이테크사업부</span><span class="b team">제조기술팀</span><span class="b team">설계팀</span><span class="b team">제어팀</span><span class="b team">공무팀</span><span class="b team">소방팀</span><span class="b team">영업팀</span></div></div></div><div class="div"><span class="b">해외법인</span><div class="sub"><span class="b team">AIK Hungary</span><span class="b team">AIK Poland</span><span class="b team">AIU U.S.A</span></div></div><div class="div"><span class="b">경영기획본부</span><div class="sub"><span class="b team">경영지원팀</span><span class="b team">재무팀</span><span class="b team">공시 IR</span></div></div></div></div>
 							</div><!-- p_content_box End -->
 			<div class="clear"></div>
 		</div><!-- contents End -->
