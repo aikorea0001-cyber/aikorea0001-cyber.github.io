@@ -182,8 +182,8 @@ window.CATALOG = {
 
   /* 자료실. Supermicro 자료는 자체 호스팅 대신 공식 페이지 링크 (사용 조건 서면 확인 전) */
   docs: [
-    { id: "aik-catalog", type: "AIK", kind: "AIK 카탈로그", title: "AIKOREA Supermicro 서버 통합 카탈로그 (국문)", lang: "국문", size: "제작 예정", gated: true, models: ["*"] },
-    { id: "aik-dlc", type: "AIK", kind: "AIK 카탈로그", title: "AIK AI 데이터센터 냉각 솔루션 소개서 (DLC, CDU)", lang: "국문", size: "제작 예정", gated: true, models: ["sys-422gs-nb3rt-lcc", "sys-822gs-nb3rt", "sys-a22ga-nbrt"] },
+    { id: "aik-catalog", type: "AIK", kind: "AIK 카탈로그", title: "AIKOREA Supermicro 서버 통합 카탈로그 (국문)", lang: "국문", size: "제작 예정", gated: true, hidden: true, models: ["*"] },
+    { id: "aik-dlc", type: "AIK", kind: "AIK 카탈로그", title: "AIK AI 데이터센터 냉각 솔루션 소개서 (DLC, CDU)", lang: "국문", size: "제작 예정", gated: true, hidden: true, models: ["sys-422gs-nb3rt-lcc", "sys-822gs-nb3rt", "sys-a22ga-nbrt"] },
     ...[
       ["sys-122h-tn", "SYS-122H-TN"], ["sys-222h-tn", "SYS-222H-TN"], ["sys-121c-tn2r", "SYS-121C-TN2R"], ["ssg-222b-ne3x24r", "SSG-222B-NE3X24R"],
       ["sys-822gs-nb3rt", "SYS-822GS-NB3RT"], ["sys-422gs-nb3rt-lcc", "SYS-422GS-NB3RT-LCC"], ["sys-a22ga-nbrt", "SYS-A22GA-NBRT"],

@@ -2,7 +2,7 @@
 
 import * as THREE from "../../globe/three.module.min.js";
 const SITES = [
-  { name: "AI Korea Head Office", place: "Suwon, Korea", lat: 37.24, lon: 127.03, link: "../main/page__pid-103.html#Facilities01", hq: true },
+  { name: "AI KOREA Head Office", place: "Suwon, Korea", lat: 37.24, lon: 127.03, link: "../main/page__pid-103.html#Facilities01", hq: true },
   { name: "Poland Subsidiary", place: "Wroclaw", lat: 51.11, lon: 17.03, link: "../main/page__pid-103.html#Facilities02", anchor: "translate(-96%, -118%)" },
   { name: "Hungary Subsidiary", place: "Budapest", lat: 47.5, lon: 19.04, link: "../main/page__pid-103.html#Facilities03", anchor: "translate(4%, -40%)" },
   { name: "U.S. Subsidiary", place: "Ohio", lat: 40.4, lon: -82.9, link: "../main/page__pid-103.html#Facilities04" },

@@ -23,7 +23,7 @@
       'Moving forward, AI KOREA will continue to contribute to national economic development through innovation in eco-friendly energy technologies and work toward a future where nature and humanity thrive in harmony. We sincerely appreciate your continued interest and support.',
       'Thank you.'
     ],
-    signature: 'AI KOREA Co. Ltd., CEO Jin-ho Ahn'
+    signature: 'AI KOREA Co. Ltd., CEO Jinho An'
   } : {
     label: 'CEO 인사말',
     welcome: '더 나은 미래를 앞당기는 기술혁신 기업 AI KOREA에 오신 것을 환영합니다.',

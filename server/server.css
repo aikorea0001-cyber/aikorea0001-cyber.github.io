@@ -379,6 +379,14 @@ html[lang="en"] #smcHero h2 { font-size: 42px; line-height: 1.18; }   /* 영문 
 #smcReco .all { display: block; padding: 12px 18px 14px; border-top: 1px solid #eceff5; font-size: 13px; font-weight: 700; color: #083291; text-align: center; text-decoration: none; }
 #smcReco .all:hover { background: #f2f5fc; }
 @media (max-width: 640px) { #smcReco .rp { width: 262px; } }
+@media (max-width: 768px) {
+  #smcReco { top: auto; bottom: 14px; left: 14px; right: auto; transform: none; }
+  #smcReco .tab { order: 0; width: auto; padding: 10px 14px; flex-direction: row; gap: 6px; border-radius: 22px; box-shadow: 0 6px 18px rgba(4, 22, 66, .28); }
+  #smcReco .tab span { writing-mode: horizontal-tb; font-size: 13px; letter-spacing: 0; }
+  #smcReco.open .tab { border-radius: 22px; }
+  #smcReco .rp { position: fixed; left: 14px; right: 14px; top: auto; bottom: 66px; width: auto; border: 1px solid #d5dbe8; border-radius: 10px; transform: translateY(16px); }
+  #smcReco.open .rp { transform: none; }
+}
 @media (prefers-reduced-motion: reduce) { #smcReco .rp { transition: none; } }
 
 /* ---- [수정안] 서버 소개 화면 ---- */

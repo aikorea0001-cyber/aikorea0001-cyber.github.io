@@ -167,8 +167,8 @@ window.CATALOG = {
   ],
   
   docs: [
-    { id: "aik-catalog", type: "AIK", kind: "AIK Catalog", title: "AIKOREA Supermicro server integrated catalog (Korean)", lang: "Korean", size: "Coming soon", gated: true, models: ["*"] },
-    { id: "aik-dlc", type: "AIK", kind: "AIK Catalog", title: "AIK AI data center cooling solutions (DLC, CDU)", lang: "Korean", size: "Coming soon", gated: true, models: ["sys-422gs-nb3rt-lcc", "sys-822gs-nb3rt", "sys-a22ga-nbrt"] },
+    { id: "aik-catalog", type: "AIK", kind: "AIK Catalog", title: "AIKOREA Supermicro server integrated catalog (Korean)", lang: "Korean", size: "Coming soon", gated: true, hidden: true, models: ["*"] },
+    { id: "aik-dlc", type: "AIK", kind: "AIK Catalog", title: "AIK AI data center cooling solutions (DLC, CDU)", lang: "Korean", size: "Coming soon", gated: true, hidden: true, models: ["sys-422gs-nb3rt-lcc", "sys-822gs-nb3rt", "sys-a22ga-nbrt"] },
     ...[
       ["sys-122h-tn", "SYS-122H-TN"], ["sys-222h-tn", "SYS-222H-TN"], ["sys-121c-tn2r", "SYS-121C-TN2R"], ["ssg-222b-ne3x24r", "SSG-222B-NE3X24R"],
       ["sys-822gs-nb3rt", "SYS-822GS-NB3RT"], ["sys-422gs-nb3rt-lcc", "SYS-422GS-NB3RT-LCC"], ["sys-a22ga-nbrt", "SYS-A22GA-NBRT"],

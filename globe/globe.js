@@ -6,7 +6,7 @@
 import * as THREE from "./three.module.min.js";
 
 const SITES = [
-  { name: "AI Korea 본사", place: "대한민국 수원", lat: 37.24, lon: 127.03, link: "../main/page__pid-103.html#Facilities01", hq: true },
+  { name: "AI KOREA 본사", place: "대한민국 수원", lat: 37.24, lon: 127.03, link: "../main/page__pid-103.html#Facilities01", hq: true },
   { name: "폴란드 법인", place: "Wroclaw", lat: 51.11, lon: 17.03, link: "../main/page__pid-103.html#Facilities02", anchor: "translate(-96%, -118%)" },
   { name: "헝가리 법인", place: "Budapest", lat: 47.5, lon: 19.04, link: "../main/page__pid-103.html#Facilities03", anchor: "translate(4%, -40%)" },
   { name: "미국 법인", place: "Ohio", lat: 40.4, lon: -82.9, link: "../main/page__pid-103.html#Facilities04" },

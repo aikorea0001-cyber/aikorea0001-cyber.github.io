@@ -139,7 +139,7 @@
     const m = MODELS[id];
     if (!m) return viewProducts(new URLSearchParams());
     const fam = C.families.find(f => f.id === m.family);
-    const docs = C.docs.filter(d => d.models.includes(m.id) || d.models.includes("*"));
+    const docs = C.docs.filter(d => !d.hidden && (d.models.includes(m.id) || d.models.includes("*")));
     shell("제품", `
       <div class="wrap"><div class="crumb"><a href="#/">개요</a> / <a href="#/products?family=${m.family}">${esc(fam.name)}</a> / ${esc(m.sku)}</div>
       <div class="detail">
@@ -175,13 +175,13 @@
     </div>`;
   }
   function viewDownloadsOld() {
-    const groups = [...new Set(C.docs.map(d => d.kind))];
+    const groups = [...new Set(C.docs.filter(d => !d.hidden).map(d => d.kind))];
     shell("자료실", `
       <div class="wrap"><div class="crumb"><a href="#/">개요</a> / 자료실</div>
       <section class="blk" style="padding-top:20px">
         <h2>카탈로그, 브로슈어, 데이터시트</h2>
         <p class="sub">Supermicro 공식 자료는 바로 받을 수 있고, AIK 통합 카탈로그는 간단한 정보 입력 후 이메일로 보내 드립니다.</p>
-        ${groups.map(g => `<h3 style="margin:24px 0 10px">${esc(g)}</h3>${C.docs.filter(d => d.kind === g).map(docRow).join("")}`).join("")}
+        ${groups.map(g => `<h3 style="margin:24px 0 10px">${esc(g)}</h3>${C.docs.filter(d => d.kind === g && !d.hidden).map(docRow).join("")}`).join("")}
       </section></div>`);
     bindDocs();
   }
@@ -673,7 +673,7 @@
   let docShown = 30, docKey = "";
   function viewDownloads(q) {
     q = q || new URLSearchParams();
-    const all = [...C.docs.filter(d => d.type === "AIK"), ...X.docs];
+    const all = [...C.docs.filter(d => d.type === "AIK" && !d.hidden), ...X.docs];
     const f = { kind: q.getAll("kind"), topic: q.getAll("topic"), cat: q.get("cat"), kw: (q.get("kw") || "").trim().toLowerCase() };
     const list = all.filter(d =>
       (!f.kind.length || f.kind.includes(d.kind)) &&
@@ -793,9 +793,9 @@
     const set = on => { el.classList.toggle("open", on); tab.setAttribute("aria-expanded", on ? "true" : "false"); };
     tab.addEventListener("click", () => set(!el.classList.contains("open")));
     el.querySelector(".x").addEventListener("click", () => set(false));
-    el.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { if (window.innerWidth < 1800) set(false); }));
+    el.querySelectorAll("a").forEach(a => a.addEventListener("click", () => set(false)));
     document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
-    if (window.innerWidth >= 1800) set(true);   // 넓은 화면에서는 본문을 가리지 않으므로 펼쳐서 시작
+    // 처음에는 접힌 탭만 보이게 둔다(자동으로 펼치지 않음)
   })();
 
 /* Shared by the online configurator and the authenticated quotation service. */
@@ -984,6 +984,19 @@ if (typeof module !== "undefined" && module.exports) module.exports = createSmcR
   let K = null;
 
   let kc, kl, kp, memOf, storGroups, kFix, kLines, kWatts, kNodes, kWattsAll, kMemGb, kDriveQty, kNicQty, kGpuQty, kValidate;
+  // 주소에 저장된 구성이 없을 때 필수 드라이브를 자동으로 한 개 골라 "해결이 필요한 항목"으로 시작하지 않게 한다
+  function kAutoFill() {
+    for (let pass = 0; pass < 3; pass++) {
+      const errs = kValidate().filter(x => x.lv === "err");
+      if (!errs.length) return;
+      // 드라이브 단계(st 3) 필수 항목: 비어 있는 첫 스토리지 그룹에 목록 첫 제품 1개
+      if (errs.some(x => x.st === 3)) {
+        const g = storGroups().find(g => !K.drv[g.key] && g.list.length && (errs.some(x => /M\.2/.test(x.msg)) ? g.t === "M.2" : true));
+        if (g) K.drv[g.key] = { pn: g.list[0], qty: 1 };
+      }
+      kFix();
+    }
+  }
 
   // ---------- 화면 조각 ----------
   const kOpt = (name, pn, sel, extra) => { const p = kp(pn); return `<label class="opt ${sel ? "sel" : ""}"><input type="radio" name="${name}" value="${esc(pn)}" ${sel ? "checked" : ""}>
@@ -1151,6 +1164,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = createSmcR
       K.quoteId = null;
       K.quoteRevision = Number(q.get("rev")) || 0;
       kFix();
+      if (!q.get("c")) kAutoFill();   // 주소에 저장된 구성이 없을 때만 필수 부품 자동 선택
       const root = $(".cfg");
       root.addEventListener("click", e => {
         const go = e.target.closest("[data-kgo]");

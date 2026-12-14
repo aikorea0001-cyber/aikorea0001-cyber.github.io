@@ -153,4 +153,5 @@ a.rank:hover { text-decoration:underline; }
 .t_bgcolor th{font-size: 14px;font-weight: 500;padding-bottom: 2px;}
 	.t_bgcolor th{vertical-align:bottom\9;padding-bottom:6px\9}/*ie8*/
 	.t_bgcolor th{.vertical-align:top;.height:23px;.padding:7px 0 0\9;}/*ie6.7*/
-	:root .t_bgcolor th{vertical-align:top\0/IE9;padding-top:5px\0/IE9;}/*ie9*/
+	:root .t_bgcolor th{vertical-align:top\0/IE9;padding-top:5px\0/IE9;}/*ie9*/.rank_sep{color:#bbb;margin:0 4px}
+.reply_pn{white-space:nowrap}

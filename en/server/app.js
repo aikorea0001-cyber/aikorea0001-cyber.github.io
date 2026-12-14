@@ -18,6 +18,7 @@
     return `${man(n * (1 - b))} ~ ${man(n * (1 + b))}`;
   };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const GRP_EN = {"범용 서버 (Hyper, CloudDC)": "General Purpose Servers (Hyper, CloudDC)", "AI 학습 수냉 (DLC)": "AI Training, Liquid-Cooled (DLC)", "AI 추론 (PCIe GPU)": "AI Inference (PCIe GPU)", "AI 학습 (HGX B300, B200)": "AI Training (HGX B300, B200)", "AI 학습 (AMD Instinct)": "AI Training (AMD Instinct)", "AI 스토리지": "AI Storage", "멀티노드 (BigTwin, GrandTwin)": "Multi-Node (BigTwin, GrandTwin)", "범용": "General Purpose", "학습 / 추론": "Training / Inference", "멀티노드": "Multi-Node", "스토리지": "Storage"};
   const srvArt = u => `<div class="srv" style="width:${Math.min(80, 50 + u * 4)}%">${Array.from({ length: Math.min(4, Math.max(1, u)) * 2 }, (_, k) => `<i class="${k === 0 ? "led" : ""}"></i>`).join("")}</div>`;
   const tagsOf = m => [
     `<span class="tag gray">${m.u}U</span>`,
@@ -130,7 +131,7 @@
     const m = MODELS[id];
     if (!m) return viewProducts(new URLSearchParams());
     const fam = C.families.find(f => f.id === m.family);
-    const docs = C.docs.filter(d => d.models.includes(m.id) || d.models.includes("*"));
+    const docs = C.docs.filter(d => !d.hidden && (d.models.includes(m.id) || d.models.includes("*")));
     shell("Products", `
       <div class="wrap"><div class="crumb"><a href="#/">Overview</a> / <a href="#/products?family=${m.family}">${esc(fam.name)}</a> / ${esc(m.sku)}</div>
       <div class="detail">
@@ -165,13 +166,13 @@
     </div>`;
   }
   function viewDownloadsOld() {
-    const groups = [...new Set(C.docs.map(d => d.kind))];
+    const groups = [...new Set(C.docs.filter(d => !d.hidden).map(d => d.kind))];
     shell("Resources", `
       <div class="wrap"><div class="crumb"><a href="#/">Overview</a> / Resources</div>
       <section class="blk" style="padding-top:20px">
         <h2>Catalogs, Brochures, Datasheets</h2>
         <p class="sub">Official Supermicro documents can be downloaded directly; the AIK integrated catalog is sent by email after you enter a few details.</p>
-        ${groups.map(g => `<h3 style="margin:24px 0 10px">${esc(g)}</h3>${C.docs.filter(d => d.kind === g).map(docRow).join("")}`).join("")}
+        ${groups.map(g => `<h3 style="margin:24px 0 10px">${esc(g)}</h3>${C.docs.filter(d => d.kind === g && !d.hidden).map(docRow).join("")}`).join("")}
       </section></div>`);
     bindDocs();
   }
@@ -543,7 +544,7 @@
           <h4>Category</h4>${X.cats.map(c => cb("cat", c.id, c.name, count(c.id))).join("")}
           <h4>CPU</h4>${cb("cpu", "Intel", "Intel Xeon")}${cb("cpu", "AMD", "AMD EPYC, Ryzen")}${cb("cpu", "Arm", "Arm (NVIDIA, Ampere)")}
           <h4>Height</h4>${cb("u", "1", "1U")}${cb("u", "2", "2U")}${cb("u", "3", "3U")}${cb("u", "4", "4U and above")}
-          <h4>Ready-to-configure models</h4><select id="fltGrp" aria-label="Configurable model category"><option value="">All models</option>${(SMC.groups || []).map(x => `<option value="${esc(x)}" ${f.grp === x ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>
+          <h4>Ready-to-configure models</h4><select id="fltGrp" aria-label="Configurable model category"><option value="">All models</option>${(SMC.groups || []).map(x => `<option value="${esc(x)}" ${f.grp === x ? "selected" : ""}>${esc(GRP_EN[x] || x)}</option>`).join("")}</select>
           <h4>Other</h4>${cb("gpu", "y", "Models with GPU")}${cb("dlc", "y", "DLC (liquid cooling) ready")}${cb("live", "y", "Ready-to-configure models")}
           <p style="margin:14px 0 0"><a class="btn ghost sm" href="#/products">Reset filters</a></p>
         </aside>
@@ -639,7 +640,7 @@
   let docShown = 30, docKey = "";
   function viewDownloads(q) {
     q = q || new URLSearchParams();
-    const all = [...C.docs.filter(d => d.type === "AIK"), ...X.docs];
+    const all = [...C.docs.filter(d => d.type === "AIK" && !d.hidden), ...X.docs];
     const f = { kind: q.getAll("kind"), topic: q.getAll("topic"), cat: q.get("cat"), kw: (q.get("kw") || "").trim().toLowerCase() };
     const list = all.filter(d =>
       (!f.kind.length || f.kind.includes(d.kind)) &&
@@ -756,9 +757,9 @@
     const set = on => { el.classList.toggle("open", on); tab.setAttribute("aria-expanded", on ? "true" : "false"); };
     tab.addEventListener("click", () => set(!el.classList.contains("open")));
     el.querySelector(".x").addEventListener("click", () => set(false));
-    el.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { if (window.innerWidth < 1800) set(false); }));
+    el.querySelectorAll("a").forEach(a => a.addEventListener("click", () => set(false)));
     document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
-    if (window.innerWidth >= 1800) set(true);   
+    // 처음에는 접힌 탭만 보이게 둔다(자동으로 펼치지 않음)
   })();
 function createSmcRules(K, airLimit = 20) {
   const won = n => Math.round(n).toLocaleString();
@@ -843,7 +844,7 @@ function createSmcRules(K, airLimit = 20) {
   const isM2 = t => /M\.2/i.test(t), isNvme = t => /^NVME/i.test(t), isAny = () => true;
   const REQ = {
     "HDD_SSD_NVME_M2": { st: 3, name: "Drives (HDD, SSD, NVMe, M.2)", n: () => kDrv(isAny), can: () => kDrvCan(isAny) },
-    "HDD_SSD_M2": { st: 3, name: "드라이브 (HDD, SSD, M.2)", n: () => kDrv(t => !isNvme(t)), can: () => kDrvCan(t => !isNvme(t)) },
+    "HDD_SSD_M2": { st: 3, name: "Drives (HDD, SSD, M.2)", n: () => kDrv(t => !isNvme(t)), can: () => kDrvCan(t => !isNvme(t)) },
     "HDD_SSD": { st: 3, name: "Drives (HDD, SSD)", n: () => kDrv(t => !isM2(t) && !isNvme(t)), can: () => kDrvCan(t => !isM2(t) && !isNvme(t)) },
     "NVME": { st: 3, name: "NVMe drives", n: () => kDrv(isNvme), can: () => kDrvCan(isNvme) },
     "M2": { st: 3, name: "M.2 drives", n: () => kDrv(isM2), can: () => kDrvCan(isM2) },
@@ -856,7 +857,7 @@ function createSmcRules(K, airLimit = 20) {
   function kValidate() {
     const c = kc(), out = [], req = c.req || {};
     for (const s of c.slots || []) {
-      if (K.slot[s.id] && Number(s.cpu) > K.cpuQty && K.cpuQty) out.push({ lv: "err", st: 5, msg: `Slot ${s.id}에는 CPU ${s.cpu} 장착이 필요합니다.` });
+      if (K.slot[s.id] && Number(s.cpu) > K.cpuQty && K.cpuQty) out.push({ lv: "err", st: 5, msg: `Slot ${s.id} requires CPU ${s.cpu} to be installed.` });
     }
     if (c.cpu && !K.cpu) out.push({ lv: "err", st: 1, msg: "Select a CPU." });
     const mm = memOf();
@@ -902,7 +903,7 @@ function createSmcRules(K, airLimit = 20) {
     const w = kWattsAll(), psu = kp(K.psu);
     if (kNodes() === 1 && K.psu && psu.cap && w > psu.cap * (K.psuQty >= 2 ? 1 : Math.max(1, K.psuQty))) out.push({ lv: "warn", st: 6, msg: `Estimated power of ${won(w)} W exceeds the power supply capacity of ${won(psu.cap)} W. Choose a larger power supply or reduce the configuration.` });
     const kw = (w * K.units) / 1000;
-    if (kw > airLimit) out.push({ lv: "warn", st: 6, msg: `${K.units}대를 한 랙에 설치하면 총 ${kw.toFixed(1)}kW로 공랭 랙 한계(약 ${airLimit}kW/랙)를 넘을 수 있습니다. AIK DLC, CDU 냉각 설계를 함께 검토하세요.` });
+    if (kw > airLimit) out.push({ lv: "warn", st: 6, msg: `Installing ${K.units} units in one rack brings the total to ${kw.toFixed(1)} kW, which may exceed the air-cooled rack limit (about ${airLimit} kW per rack). Consider AI KOREA DLC and CDU cooling design as well.` });
     return out;
   }
   return { kc, kl, kp, memOf, storGroups, kFix, kLines, kWatts, kNodes, kWattsAll, kMemGb, kDriveQty, kNicQty, kGpuQty, kValidate };
@@ -932,6 +933,19 @@ if (typeof module !== "undefined" && module.exports) module.exports = createSmcR
   const SLOT_KO = { "GPU": "GPU / accelerator", "NETWORK": "Network card", "EXTERNAL CONTROLLER": "External controller", "STORAGE": "Storage controller" };
   let K = null;
   let kc, kl, kp, memOf, storGroups, kFix, kLines, kWatts, kNodes, kWattsAll, kMemGb, kDriveQty, kNicQty, kGpuQty, kValidate;
+  // 주소에 저장된 구성이 없을 때 필수 드라이브를 자동으로 한 개 골라 "해결이 필요한 항목"으로 시작하지 않게 한다
+  function kAutoFill() {
+    for (let pass = 0; pass < 3; pass++) {
+      const errs = kValidate().filter(x => x.lv === "err");
+      if (!errs.length) return;
+      // 드라이브 단계(st 3) 필수 항목: 비어 있는 첫 스토리지 그룹에 목록 첫 제품 1개
+      if (errs.some(x => x.st === 3)) {
+        const g = storGroups().find(g => !K.drv[g.key] && g.list.length && (errs.some(x => /M\.2/.test(x.msg)) ? g.t === "M.2" : true));
+        if (g) K.drv[g.key] = { pn: g.list[0], qty: 1 };
+      }
+      kFix();
+    }
+  }
   
   const kOpt = (name, pn, sel, extra) => { const p = kp(pn); return `<label class="opt ${sel ? "sel" : ""}"><input type="radio" name="${name}" value="${esc(pn)}" ${sel ? "checked" : ""}>
       <div><div class="t">${esc(p.d)}</div><div class="d">${p.d === pn ? "" : esc(pn)}${p.w ? ` · ${p.w}W` : ""}${extra || ""}</div></div><div class="p"></div></label>`; };
@@ -1091,6 +1105,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = createSmcR
       K.quoteId = null;
       K.quoteRevision = Number(q.get("rev")) || 0;
       kFix();
+      if (!q.get("c")) kAutoFill();   // 주소에 저장된 구성이 없을 때만 필수 부품 자동 선택
       const root = $(".cfg");
       root.addEventListener("click", e => {
         const go = e.target.closest("[data-kgo]");

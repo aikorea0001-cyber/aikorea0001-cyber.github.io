@@ -10,6 +10,7 @@ var css_lnb = {
 	on: false,
 	initialize: function(frame) {
 		this.frame = $(frame);
+		if (!this.frame) return; // 좌측 메뉴가 없는 페이지(사이트맵, 약관, 개인정보처리방침)
 		var self = this;
 		Event.observe(this.frame, 'mouseover', function() { self.on = true });
 		Event.observe(this.frame, 'mouseout', function() {
@@ -20,6 +21,7 @@ var css_lnb = {
 	},
 	// 마우스 오버시
 	over: function(el) {
+		if (!this.frame) return;
 		el = $(el); // IE7 lt fix
 		var pid = el.getAttribute('pid');
 		this.smenu = this.frame.select('li[sub="'+pid+'"]')[0];
@@ -38,6 +40,7 @@ var css_lnb = {
 	},
 	// 메뉴영역을 벗어난 경우
 	reset: function() {
+		if (!this.frame) return;
 		if(this.on) return;
 		if(this.hover.sm) this.hover.sm.removeClassName('hover');
 		if(this.hover.tm) this.hover.tm.removeClassName('hover');
