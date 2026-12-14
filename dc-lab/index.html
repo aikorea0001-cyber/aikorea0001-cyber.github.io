@@ -28,9 +28,9 @@
 <main class="stage">
   <!-- 01 부지 -->
   <section class="panel wide" data-step="1">
-    <div class="panel-head"><p class="eyebrow">01 · 부지</p><h1>어디에 지을까요?</h1><p class="lead">지도에서 데이터센터를 지을 곳을 눌러 보세요. 점은 국내 변전소이고, 가까운 변전소와 거리를 바로 알려 드립니다.</p></div>
+    <div class="panel-head"><p class="eyebrow">01 · 부지</p><h1>어디에 지을까요?</h1><p class="lead">주소로 찾거나 지도에서 데이터센터를 지을 곳을 눌러 보세요. 점은 국내 변전소이고, 가까운 변전소와 거리를 바로 알려 드립니다.</p></div>
     <div class="card">
-      <div class="row-h"><div class="presets" id="regions"></div><div class="legend" id="legend"></div></div>
+      <form class="addr" id="addr" autocomplete="off"><input id="addr-q" type="search" placeholder="주소로 찾기 (예: 충북 보은군 보은읍, 판교로 289)" aria-label="주소로 찾기"><button class="btn primary" type="submit">찾기</button></form><div class="addr-res" id="addr-res"></div><div class="row-h"><div class="presets" id="regions"></div><div class="legend" id="legend"></div></div>
       <div class="finder-grid">
         <div id="map"></div>
         <div class="finder-side" id="finder-side"><p class="finder-empty">지도에서 데이터센터를 지을 곳을 눌러 보세요.<br>가까운 변전소 5곳과 직선거리를 알려 드립니다.</p></div>

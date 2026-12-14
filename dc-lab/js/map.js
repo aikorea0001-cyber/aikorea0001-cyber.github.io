@@ -54,5 +54,6 @@ export async function initMap(el, { onPick }) {
     setNeed(kv) { if (kv !== need) { need = kv; update(); } },
     pick(lat, lon) { map.fire('click', { latlng: L.latLng(lat, lon) }); },
     resize() { map.invalidateSize(); },
+    focus(lat, lon, z) { map.setView([lat, lon], z); },
   };
 }

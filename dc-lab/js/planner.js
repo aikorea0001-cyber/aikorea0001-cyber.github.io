@@ -96,7 +96,7 @@ function renderRecap() {
     + row('수전 용량', `${fmt(r.mva, r.mva < 10 ? 1 : 0)} MVA (${r.voltage}kV)`) + row(r.voltage === '22.9' ? '수전용 변압기' : '주변압기', `${r.transformers}대`)
     + row('변전소(수전설비) 면적', `${fmt(r.subArea)}㎡`) + row('건물', `${r.buildings}동, 바닥 ${fmt(r.bldgArea)}㎡`) + row('필요한 부지', `${fmt(r.siteArea)}㎡ (약 ${fmt(r.siteArea / 3.3058)}평)`)
     + (site && site.match ? row('고른 부지에서 가까운 변전소', `${site.match.name} ${site.match.kv}kV · ${fmt(site.match.km, 1)}km`) : row('부지', '1단계에서 고르지 않음'))
-    + (land && land.ok ? row('토지 구분 (공개 지도, 참고)', landText()) : '');
+    + (land && land.ok ? row('토지 구분 (공개 지도, 참고)', landText().replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))) : '');
 }
 function landText() { return (land.admin ? land.admin + ' · ' : '') + (land.kinds.length ? land.kinds.map((k) => k.label).join(', ') : '표시 없음'); }
 function renderNav() {
@@ -149,7 +149,7 @@ function landHtml() {
   const body = land.kinds.length
     ? land.kinds.map((k) => `<div class="land ${k.level}"><b>${icon[k.level]} ${k.label}</b><span>${k.note}</span></div>`).join('')
     : '<div class="land none">지도에 이 땅의 구분이 칠해져 있지 않습니다. 논밭이나 빈 땅은 표시가 빠진 경우가 많아, 이것만으로는 판단할 수 없습니다.</div>';
-  return head + (land.admin ? `<p class="hint" style="margin:0 0 6px">행정구역: ${land.admin}</p>` : '') + body
+  return head + (land.admin ? `<p class="hint" style="margin:0 0 6px">행정구역: ${String(land.admin).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}</p>` : '') + body
     + '<p class="hint">법적 용도지역이 아니라 지도에 칠해진 토지 이용 표시를 읽은 것입니다(주변 약 300m 기준). 실제로 지을 수 있는지는 용도지역, 지자체 조례, 전력 공급 가능 여부를 확인해야 합니다.</p>';
 }
 async function loadLand(lat, lon) {
@@ -168,6 +168,61 @@ async function startMap() {
     $('#legend').onchange = (e) => { const l = e.target.closest('label'); l.classList.toggle('off', !e.target.checked); mapApi.toggle(+l.dataset.kv, e.target.checked); };
     $('#regions').innerHTML = mapApi.regions.map((r, i) => `<button data-i="${i}">${r[0]}</button>`).join('');
     $('#regions').onclick = (e) => { const b = e.target.closest('button'); if (b) mapApi.fly(+b.dataset.i); };
+    // 주소 찾기 (홈페이지 판 추가, tools/add_dc_lab.py)
+    const addrEsc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const addrName = (d) => d.split(', ').filter((w) => w !== '대한민국' && !/^\d{5}$/.test(w)).reverse().join(' ');
+    const addrKm = (a, b) => { const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos((+a.lat + +b.lat) / 2 * r), y = (b.lat - a.lat) * r; return (6371 * Math.hypot(x, y)).toFixed(1); };
+    let addrBusy = false, addrHits = [], addrCalls = 0;
+    async function addrQuery(q) {                // 이용 정책: 초당 1회 이하
+      if (addrCalls++) await new Promise((r) => setTimeout(r, 1100));
+      const u = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q, format: 'jsonv2', countrycodes: 'kr', limit: '5', 'accept-language': 'ko' });
+      return (await fetch(u)).json();
+    }
+    // 지역 크기(place_rank): 도 8, 시군 12, 구 14, 읍면 18, 동 20, 도로 26, 건물 30. 시군구보다 넓으면 핀을 찍지 않고 지도만 옮긴다
+    const addrZoom = (rank) => rank >= 30 ? 16 : rank >= 26 ? 15 : 14;
+    const addrGo = (h, z) => { mapApi.focus(+h.lat, +h.lon, z); mapApi.pick(+h.lat, +h.lon); };
+    $('#addr').onsubmit = async (e) => {
+      e.preventDefault();
+      const q0 = $('#addr-q').value.trim().replace(/\s+/g, ' '), out = $('#addr-res');
+      if (!q0 || addrBusy) return;
+      addrBusy = true; addrCalls = 0; out.innerHTML = '<span>찾는 중...</span>';
+      try {
+        const words = q0.split(' '), n = words.length, num = /^\d+(-\d+)?$/.test(words[n - 1]) ? words[n - 1] : '';
+        let used = q0, hits = await addrQuery(q0);
+        // 1) 앞의 도, 시군구를 떼고 다시 찾는다("경기도 성남시 분당구 판교로 289"는 못 찾고 "분당구 판교로 289"는 찾는 경우).
+        //    다른 지역의 같은 도로명이 걸리지 않게, 뗀 시, 군, 구 이름이 결과 주소에 있어야 인정한다
+        for (let k = 1; !hits.length && n - k >= 2; k++) {
+          const drop = words.slice(0, k).filter((w) => /[시군구]$/.test(w));
+          used = words.slice(k).join(' ');
+          hits = (await addrQuery(used)).filter((h) => drop.every((w) => h.display_name.includes(w.replace(/(특별자치시|특별시|광역시|시|군|구)$/, '') || w)));
+        }
+        // 2) 그래도 없으면 뒤에서부터 한 단어씩 줄인다(번지, 도로를 빼고 동, 시군구 기준). 2단어 미만으로는 줄이지 않는다
+        for (let k = n - 1; !hits.length && k >= 2; k--) { used = words.slice(0, k).join(' '); hits = await addrQuery(used); }
+        if (!hits.length) { out.innerHTML = '<span>주소를 찾지 못했습니다. 시, 군, 구와 읍, 면, 동까지만 넣어 다시 찾거나 지도를 직접 눌러 주세요.</span>'; return; }
+        addrHits = hits;
+        const h = hits[0], rank = +h.place_rank || 30, name = addrName(h.display_name);
+        const missNum = num && !h.display_name.split(', ').includes(num);
+        const notes = [];
+        if (!q0.endsWith(used)) notes.push(`"${addrEsc(q0)}" 전체는 찾지 못해 "${addrEsc(used)}" 기준으로 표시했습니다.`);
+        else if (missNum) notes.push(`${addrEsc(num)}번지는 찾지 못해 주변(${addrEsc(name)}) 기준으로 표시했습니다.`);
+        if (rank < 16) {
+          mapApi.focus(+h.lat, +h.lon, rank < 12 ? 9 : 11);
+          notes.push(`넓은 지역(${addrEsc(name)})이라 지도만 옮겼습니다. 지도에서 부지를 직접 눌러 주세요.` + (site ? ' 그 전까지는 직전에 고른 부지가 그대로 쓰입니다.' : ''));
+        } else {
+          addrGo(h, missNum ? 15 : addrZoom(rank));
+          notes.push((missNum ? '' : `표시: ${addrEsc(name)}. `) + '정확한 위치는 지도를 눌러 옮기세요.');
+        }
+        // 다른 후보: 이름이 같은 후보가 있으면 첫 결과와의 거리를 붙여 구분한다
+        const names = hits.map((x) => addrName(x.display_name));
+        out.innerHTML = '<span>' + notes.join(' ') + '</span>' + (hits.length > 1 ? '<br>다른 후보: ' + hits.slice(1).map((x, i) => {
+          const nm = names[i + 1], dup = names.filter((v) => v === nm).length > 1;
+          return `<button type="button" data-i="${i + 1}">${addrEsc(nm)}${dup ? ` (첫 결과에서 ${addrKm(h, x)}km)` : ''}</button>`;
+        }).join('') : '');
+      } catch (err) {
+        out.innerHTML = '<span>주소 조회 서비스에 연결하지 못했습니다. 지도를 직접 눌러 주세요.</span>';
+      } finally { addrBusy = false; }
+    };
+    $('#addr-res').onclick = (e) => { const b = e.target.closest('button'); const x = b && addrHits[+b.dataset.i]; if (x) { if ((+x.place_rank || 30) < 16) mapApi.focus(+x.lat, +x.lon, 11); else addrGo(x, addrZoom(+x.place_rank || 30)); } };
     $('#map-note').textContent = `변전소 ${fmt(mapApi.meta.count)}곳의 위치는 OpenStreetMap 공개 데이터(${mapApi.meta.fetched.slice(0, 4)}-${mapApi.meta.fetched.slice(4, 6)}-${mapApi.meta.fetched.slice(6)} 기준)입니다. 한전 공식 자료가 아니어서 빠지거나 틀린 곳이 있을 수 있고, 변전소의 여유 용량은 알 수 없습니다. 실제 전력 공급 가능 여부는 한전에 확인해야 합니다.`;
     mapApi.setNeed(needKv());
   } catch (e) {
