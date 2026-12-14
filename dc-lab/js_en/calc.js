@@ -76,7 +76,7 @@ export const ASSUMPTIONS = [
   ['Capacity per emergency generator', '2,500kW', 'Calculated when IT load is 500kW or more'],
   ['Floor area per rack', '2.6㎡ + 35% support space', 'Including aisles'],
   ['Chilled water temperature difference (ΔT)', '10K', 'Flow = heat load ÷ (4.18 × ΔT)'],
-  ['Power losses, lighting, etc.', '8% of IT load', 'For example PUE calculation'],
+  ['Power losses, lighting, etc.', '8% of IT load', 'For the example PUE calculation'],
   ['Utility capacity', 'Total facility power ÷ power factor 0.95 × margin 1.1', 'In MVA'],
   ['Service voltage classes', 'Up to 10MW: 22.9kV / up to 400MW: 154kV / above: 345kV', 'Simplified classification. Actual voltage is decided in consultation with KEPCO'],
   ['Capacity per main transformer', '22.9kV 2.5MVA / 154kV 60MVA / 345kV 250MVA', ''],

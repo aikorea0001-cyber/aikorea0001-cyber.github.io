@@ -171,7 +171,7 @@
       <div class="wrap"><div class="crumb"><a href="#/">Overview</a> / Resources</div>
       <section class="blk" style="padding-top:20px">
         <h2>Catalogs, Brochures, Datasheets</h2>
-        <p class="sub">Official Supermicro documents can be downloaded directly; the AIK integrated catalog is sent by email after you enter a few details.</p>
+        <p class="sub">Official Supermicro documents can be downloaded directly; the AI KOREA integrated catalog is sent by email after you enter a few details.</p>
         ${groups.map(g => `<h3 style="margin:24px 0 10px">${esc(g)}</h3>${C.docs.filter(d => d.kind === g && !d.hidden).map(docRow).join("")}`).join("")}
       </section></div>`);
     bindDocs();
@@ -180,7 +180,7 @@
     document.querySelectorAll("[data-doc]").forEach(b => b.onclick = () => {
       const d = C.docs.find(x => x.id === b.dataset.doc);
       openModal(`<h2 style="margin-top:0">${esc(d.title)}</h2>
-        <p class="sub">We will send the document to the email you enter. (Prototype: nothing is actually sent)</p>
+        <p class="sub">We will send the document to the email address you enter. (Prototype: nothing is actually sent)</p>
         ${leadForm(false)}`, "The request is assumed to be received. CRM and email delivery must be connected in production.");
     });
   }
@@ -270,7 +270,7 @@
     if (psu && psu.capacity < w * C.meta.psu_headroom) out.push({ lv: "err", st: 6, msg: `PSU capacity is insufficient for the estimated ${won(w)} W. Please choose a lower GPU or CPU tier.` });
     const rackKw = (w * S.units) / 1000;
     if (m.needs_dlc && S.cooling === "cool-air") out.push({ lv: "err", st: 6, msg: "This model is liquid-cooled (DLC) only." });
-    if (rackKw > C.meta.air_limit_kw_per_rack) out.push({ lv: "warn", st: 6, msg: `Installing ${S.units} unit${S.units > 1 ? "s" : ""} in one rack totals ${rackKw.toFixed(1)} kW, which may exceed the air-cooled rack limit (about ${C.meta.air_limit_kw_per_rack} kW per rack). Consider AIK DLC and CDU cooling design.` });
+    if (rackKw > C.meta.air_limit_kw_per_rack) out.push({ lv: "warn", st: 6, msg: `Installing ${S.units} unit${S.units > 1 ? "s" : ""} in one rack totals ${rackKw.toFixed(1)} kW, which may exceed the air-cooled rack limit (about ${C.meta.air_limit_kw_per_rack} kW per rack). Consider AI KOREA's DLC and CDU cooling design.` });
     return out;
   }
   function optRow({ id, sel, type = "radio", name, extra = "", disabled = false, priceTxt }) {
@@ -332,7 +332,7 @@
         <div class="row2" style="display:flex;justify-content:space-between;margin-top:14px"><span>Total heat for ${S.units} unit${S.units > 1 ? "s" : ""}</span><b>${kw.toFixed(1)} kW (${won(w * S.units * 3.412)} BTU/h)</b></div>
         <div class="meter"><i class="${rr > 1 ? "over" : rr > .8 ? "hot" : ""}" style="width:${Math.min(100, rr * 100)}%"></i></div><small style="color:var(--ink-3)">vs. one air-cooled rack (${C.meta.air_limit_kw_per_rack} kW)</small></div>
         <div class="grp">Cooling method</div><div class="opts">${o.cooling.map(id => optRow({ id, name: "cooling", sel: S.cooling === id, disabled: (id !== "cool-air" && !m.dlc) || (id === "cool-air" && m.needs_dlc) })).join("")}</div>
-        <div class="note info">AIK is a data center cooling EPC specialist. If you choose DLC or the rack density is high, we include a quote for CDU, manifold and piping design.</div>`;
+        <div class="note info">AI KOREA is a data center cooling EPC specialist. If you choose DLC or the rack density is high, we include a quote for CDU, manifold and piping design.</div>`;
     }
     if (st === "svc") {
       h = `<h2>Warranty, Service</h2><p class="sub">Included as standard: ${esc(ITEMS["war-3y"].name)}.</p>
@@ -662,7 +662,7 @@
         </aside>
         <div>
           <h2 style="margin-top:0">Catalogs, Brochures, Datasheets, White Papers</h2>
-          <p class="sub"><b>${list.length}</b> of ${all.length} documents. Supermicro publications are in English and can be downloaded directly. The AIK integrated catalog is sent by email after you enter a few details.</p>
+          <p class="sub"><b>${list.length}</b> of ${all.length} documents. Supermicro publications are in English and can be downloaded directly. The AI KOREA integrated catalog is sent by email after you enter a few details.</p>
           ${list.slice(0, docShown).map(docRow).join("") || `<div class="card">No documents match your criteria.</div>`}
           ${list.length > docShown ? `<p style="text-align:center;margin:20px 0 0"><button type="button" class="btn ghost" id="dMore">Show more (${list.length - docShown} remaining)</button></p>` : ""}
         </div>
@@ -896,7 +896,7 @@ function createSmcRules(K, airLimit = 20) {
       const ids = (c.slots || []).map(s => String(s.id));
       if (!ad2.slots.some(s => ids.indexOf(String(s)) < 0 || !K.slot[s])) out.push({ lv: "err", st: 5, msg: `All slots that can hold the additional storage controller (${ad2.slots.join(", ")}) are occupied by other cards. Please free one of them.` });
     }
-    Object.keys(K.slot).forEach(k => { if (!K.slot[k].pn) out.push({ lv: "warn", st: 5, msg: `Slot ${k}: a card type is selected but no product.` }); });
+    Object.keys(K.slot).forEach(k => { if (!K.slot[k].pn) out.push({ lv: "warn", st: 5, msg: `Slot ${k}: a card type is selected, but no product is selected.` }); });
     const dis = new Set(c.dis || []);
     const hit = kLines().filter(l => dis.has(l.pn)).map(l => l.pn);
     if (hit.length) out.push({ lv: "warn", st: 5, msg: `${hit.join(", ")}: availability depends on the CPU power rating. See the configuration notes.` });
@@ -1012,7 +1012,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = createSmcR
         <div class="row2" style="display:flex;justify-content:space-between;margin-top:14px"><span>Total heat load (x${K.units})</span><b>${kw.toFixed(1)} kW (${won(w * K.units * 3.412)} BTU/h)</b></div>
         <div class="meter"><i class="${rr > 1 ? "over" : rr > .8 ? "hot" : ""}" style="width:${Math.min(100, rr * 100)}%"></i></div><small style="color:var(--ink-3)">vs. one air-cooled rack (${C.meta.air_limit_kw_per_rack} kW)</small></div>
         ${c.psu ? `<div class="grp">Power supply ${kNum("psuq", "", c.psu.qty, K.psuQty)}</div><div class="opts">${kl(c.psu.list).map(pn => kOpt("k-psu", pn, K.psu === pn, kp(pn).cap ? ` · ${kp(pn).cap}W` : "")).join("")}</div>` : `<p class="sub" style="margin-top:14px">The power supply is part of the chassis for this model; there are no options.</p>`}
-        <div class="note info">AIK is an EPC specialist in data center cooling. For high rack densities or liquid-cooled (DLC) models, we also quote CDU, manifold and piping design.</div>`;
+        <div class="note info">AI KOREA is an EPC specialist in data center cooling. For high rack densities or liquid-cooled (DLC) models, we also quote CDU, manifold and piping design.</div>`;
     }
     if (st === "svc") {
       const chk = (k, pn, on) => `<label class="opt ${on ? "sel" : ""}"><input type="checkbox" name="${k}" value="${esc(pn)}" ${on ? "checked" : ""}><div><div class="t">${esc(kp(pn).d)}</div><div class="d">${esc(pn)}</div></div><div class="p"></div></label>`;

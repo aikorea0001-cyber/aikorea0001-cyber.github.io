@@ -85,7 +85,7 @@ window.CATALOG = {
     },
     {
       id: "sys-422gs-nb3rt-lcc", family: "gpu", sku: "SYS-422GS-NB3RT-LCC", name: "HGX B300 8-GPU Liquid-cooled (DLC) 4U",
-      summary: "Direct-to-chip liquid cooling. Half the height of the 8U air-cooled model for twice the rack density. Offered as a package with AIK CDU and piping design",
+      summary: "Direct-to-chip liquid cooling. Half the height of the 8U air-cooled model for twice the rack density. Offered as a package with AI KOREA CDU and piping design",
       u: 4, cpu_vendor: "Intel", sockets: 2, dimm_slots: 32, mem_channels: 8,
       bays: { "E1.S": 8 }, gpu_max: 8, gpu_fixed: true, gpu_fixed_label: "HGX B300 8-GPU", dlc: true, needs_dlc: true, onboard_nic: "1GbE management port (BMC)",
       use_cases: ["train", "hpc"], base_price: 0, base_watts: 9500, lead_weeks: [12, 20], price_mode: "on_request",
@@ -156,19 +156,19 @@ window.CATALOG = {
     { id: "psu-hgx-dlc", group: "psu", name: "6600W x4 (2+2) Titanium", desc: "HGX DLC dedicated, included", capacity: 13200, price: 0, lead: 0 },
     { id: "psu-hgx-a22", group: "psu", name: "5250W x6 (3+3) Titanium", desc: "Included", capacity: 15750, price: 0, lead: 0 },
     { id: "cool-air", group: "cooling", name: "Air cooling (standard)", desc: "Chassis fan cooling", price: 0, lead: 0 },
-    { id: "cool-dlc", group: "cooling", name: "DLC liquid cooling (cold plate)", desc: "Direct liquid cooling of CPU/GPU. CDU, manifold and piping are designed and quoted separately by AIK", price: 0, lead: 4 },
+    { id: "cool-dlc", group: "cooling", name: "DLC liquid cooling (cold plate)", desc: "Direct liquid cooling of CPU/GPU. CDU, manifold and piping are designed and quoted separately by AI KOREA", price: 0, lead: 4 },
     { id: "war-3y", group: "warranty", name: "3-year standard warranty (return to depot)", desc: "3 years parts, manufacturer standard", price: 0, lead: 0 },
     { id: "war-5y", group: "warranty", name: "5-year extended warranty (return to depot)", desc: "5 years parts and repair", price: 0, lead: 0 },
     { id: "war-5y-on", group: "warranty", name: "5-year next business day onsite (NBD Onsite)", desc: "Onsite visit by a local engineer", price: 0, lead: 0 },
     { id: "svc-rack", group: "svc", name: "Rack installation and cabling", desc: "Installation at the customer IDC, power and network connection", price: 0, lead: 0 },
     { id: "svc-os", group: "svc", name: "OS and driver installation", desc: "Ubuntu/RHEL/Windows Server, GPU drivers", price: 0, lead: 0 },
     { id: "svc-burn", group: "svc", name: "72-hour burn-in test", desc: "Load test before shipment, with a results report", price: 0, lead: 1 },
-    { id: "svc-dlc", group: "svc", name: "AIK DC cooling design consulting", desc: "Review of rack heat load, CDU capacity and piping routes (AIK EPC)", price: 0, lead: 0 },
+    { id: "svc-dlc", group: "svc", name: "AI KOREA DC cooling design consulting", desc: "Review of rack heat load, CDU capacity and piping routes (AI KOREA EPC)", price: 0, lead: 0 },
   ],
   
   docs: [
-    { id: "aik-catalog", type: "AIK", kind: "AIK Catalog", title: "AIKOREA Supermicro server integrated catalog (Korean)", lang: "Korean", size: "Coming soon", gated: true, hidden: true, models: ["*"] },
-    { id: "aik-dlc", type: "AIK", kind: "AIK Catalog", title: "AIK AI data center cooling solutions (DLC, CDU)", lang: "Korean", size: "Coming soon", gated: true, hidden: true, models: ["sys-422gs-nb3rt-lcc", "sys-822gs-nb3rt", "sys-a22ga-nbrt"] },
+    { id: "aik-catalog", type: "AIK", kind: "AIK Catalog", title: "AI KOREA Supermicro server integrated catalog (Korean)", lang: "Korean", size: "Coming soon", gated: true, hidden: true, models: ["*"] },
+    { id: "aik-dlc", type: "AIK", kind: "AIK Catalog", title: "AI KOREA AI data center cooling solutions (DLC, CDU)", lang: "Korean", size: "Coming soon", gated: true, hidden: true, models: ["sys-422gs-nb3rt-lcc", "sys-822gs-nb3rt", "sys-a22ga-nbrt"] },
     ...[
       ["sys-122h-tn", "SYS-122H-TN"], ["sys-222h-tn", "SYS-222H-TN"], ["sys-121c-tn2r", "SYS-121C-TN2R"], ["ssg-222b-ne3x24r", "SSG-222B-NE3X24R"],
       ["sys-822gs-nb3rt", "SYS-822GS-NB3RT"], ["sys-422gs-nb3rt-lcc", "SYS-422GS-NB3RT-LCC"], ["sys-a22ga-nbrt", "SYS-A22GA-NBRT"],

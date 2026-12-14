@@ -1,6 +1,6 @@
 // English build of ../js/planner.js (Korean UI strings replaced). Keep in sync with ../js/planner.js.
 // 화면: 선택 → 계산 → Results(지표, 점검, 자재 목록, 3D 배치), 엑셀 저장
-import { WORKLOADS, SERVERS, COOLING, CONTAIN, REJECT, REDUNDANCY, VOLTAGE, EXPANSION, ASSUMPTIONS, plan, fmt, powerLabel } from './calc.js';
+import { WORKLOADS, SERVERS, COOLING, CONTAIN, REJECT, REDUNDANCY, VOLTAGE, EXPANSION, ASSUMPTIONS, plan, fmt, powerLabel } from './calc.js?v=20261214';
 import { makeLevel, Viewer } from './scene.js';
 import { initMap } from './map.js';
 import { landInfo } from './land.js';
@@ -134,7 +134,7 @@ function renderSite() {
   const m = site.match, need = needKv(), low = result.voltage === '22.9';
   const col = mapApi.colors;
   const head = m
-    ? `<div class="pick ${m.km > 15 ? 'warn' : ''}"><b>${m.name} · ${m.kv}kV</b><span>Straight-line distance approx. ${fmt(m.km, 1)}km</span><span>${low ? 'At this scale, power is supplied via a 22.9kV distribution line. This is the nearest substation feeding that line.' : `This is the nearest substation suited to this scale (${need}kV service).`}${m.km > 15 ? ' The long distance may mean a longer supply line construction.' : ''}</span></div>`
+    ? `<div class="pick ${m.km > 15 ? 'warn' : ''}"><b>${m.name} · ${m.kv}kV</b><span>Straight-line distance approx. ${fmt(m.km, 1)}km</span><span>${low ? 'At this scale, power is supplied via a 22.9kV distribution line. This is the nearest substation feeding that line.' : `This is the nearest substation suited to this scale (${need}kV service).`}${m.km > 15 ? ' The long distance may require a longer supply line.' : ''}</span></div>`
     : `<div class="pick warn"><b>No substation of ${need}kV or higher was found</b><span>Turn on the voltage display or click a different location.</span></div>`;
   el.innerHTML = head + `<h3 style="font-size:13px;color:#5b6b80;margin:10px 0 2px">5 nearest substations</h3><ul class="near">`
     + site.list.map((s) => `<li><i style="background:${col[s.kv]}"></i><span>${s.name} <em>${s.kv}kV</em></span><b>${fmt(s.km, 1)}km</b></li>`).join('')

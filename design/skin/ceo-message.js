@@ -13,7 +13,7 @@
       'Guided by our vision of becoming a “leading provider of eco-friendly technologies for a sustainable future,” AI KOREA is continuously evolving and innovating. In response to the global climate crisis caused by global warming, we are dedicating ourselves to the development of green technologies through the following initiatives:'
     ],
     initiatives: [
-      ['First,', 'we contribute to reducing air pollutants and greenhouse gas emissions through the development and mass production of products such as (ultra)low-temperature atmospheric plasma systems, USC technology, dust collectors, and gas capture devices.'],
+      ['First,', 'we contribute to reducing air pollutants and greenhouse gas emissions through the development and mass production of products such as (ultra-)low-temperature atmospheric plasma systems, USC technology, dust collectors, and gas capture devices.'],
       ['Second,', 'we are providing eco-friendly energy solutions by advancing technologies such as CESS (Central Electrolyte Supply System), BESS (Battery Energy Storage System), and ammonia (NH₃) cracking.'],
       ['Third,', 'to pioneer convergence robotics technologies for a better world, we are expanding investments in more systematic and specialized R&D through industry-academia-research collaboration.'],
       ['Fourth,', 'through continuous technological innovation, we are not only leading the green industry but also striving to expand into the global market.']
@@ -23,7 +23,7 @@
       'Moving forward, AI KOREA will continue to contribute to national economic development through innovation in eco-friendly energy technologies and work toward a future where nature and humanity thrive in harmony. We sincerely appreciate your continued interest and support.',
       'Thank you.'
     ],
-    signature: 'AI KOREA Co. Ltd., CEO Jinho An'
+    signature: 'AI KOREA Co., Ltd., CEO Jinho An'
   } : {
     label: 'CEO 인사말',
     welcome: '더 나은 미래를 앞당기는 기술혁신 기업 AI KOREA에 오신 것을 환영합니다.',
