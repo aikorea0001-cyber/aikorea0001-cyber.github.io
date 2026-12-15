@@ -187,6 +187,35 @@ def extract_legacy() -> None:
 
 
 # ---------------------------------------------------------------- 새 글 읽기
+# 예전 게시글(에디터 작성본)과 같은 모양: 돋움 10pt, 양쪽 맞춤, 문단 사이 한 줄 띄움, 맨 위 "- " 요약줄은 굵게
+BODY_FONT = "font-family:돋움,dotum,sans-serif;font-size:10pt;line-height:1.7;"
+P_STYLE = BODY_FONT + "margin:0 0 1.2em;text-align:justify;word-break:keep-all;"
+LEAD_STYLE = BODY_FONT + "margin:0;font-weight:bold;word-break:keep-all;"
+
+
+def style_body(html: str) -> str:
+    parts = re.split(r"(<p>.*?</p>)", html, flags=re.S)
+    paras = [i for i, x in enumerate(parts) if x.startswith("<p>")]
+    # 글 맨 앞에서 연달아 나오는 "- ..." 문단 = 요약줄
+    lead = []
+    for i in paras:
+        if re.match(r"<p>\s*[-–·•]\s", parts[i]) and parts[i].count("<br") == 0:
+            lead.append(i)
+        else:
+            break
+    for i in paras:
+        style = LEAD_STYLE if i in lead else P_STYLE
+        if lead and i == lead[-1]:
+            style = style.replace("margin:0;", "margin:0 0 1.2em;")
+        parts[i] = f'<p style="{style}">' + parts[i][3:]
+    html = "".join(parts)
+    # 목록·제목도 같은 글꼴로
+    html = re.sub(r"<(ul|ol)>", lambda m: f'<{m.group(1)} style="{BODY_FONT}margin:0 0 1.2em 1.5em;">', html)
+    html = re.sub(r"<li>", f'<li style="{BODY_FONT}">', html)
+    html = re.sub(r"<h([1-6])>", lambda m: f'<h{m.group(1)} style="font-family:돋움,dotum,sans-serif;font-size:11pt;font-weight:bold;margin:0 0 0.8em;">', html)
+    return html
+
+
 def load_content(board: str) -> list[dict]:
     folder = ROOT / "content" / board
     files = sorted(folder.glob("*.md")) if folder.exists() else []
@@ -217,6 +246,7 @@ def load_content(board: str) -> list[dict]:
         body_html = markdown.markdown(body, extensions=["extra", "sane_lists", "nl2br"])
         # 본문 사진이 화면 폭을 넘지 않게
         body_html = re.sub(r"<img (?![^>]*style=)", '<img style="max-width:100%;height:auto;" ', body_html)
+        body_html = style_body(body_html)
         author = str(meta.get("author") or "").strip() or ("경영지원부" if board == "notice" else "에이아이코리아")
         title_en = str(meta.get("title_en") or "").strip()
         posts.append(
