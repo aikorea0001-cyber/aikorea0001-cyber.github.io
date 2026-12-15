@@ -93,7 +93,14 @@ def rel(path: Path) -> str:
     return str(path.relative_to(ROOT)).replace("\\", "/")
 
 
+VIEWS_TAG = '<script defer src="/design/skin/board-views.js"></script>'
+
+
 def write(path: Path, text: str) -> None:
+    # 게시판 페이지에는 조회수 스크립트를 넣는다
+    if path.suffix == ".html" and VIEWS_TAG not in text and "</body>" in text:
+        i = text.rindex("</body>")
+        text = text[:i] + VIEWS_TAG + "\n" + text[i:]
     if path.exists() and read(path) == text:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
