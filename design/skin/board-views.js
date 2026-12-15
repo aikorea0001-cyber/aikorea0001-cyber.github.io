@@ -23,7 +23,9 @@
     var list = rows();
     for (var i = 0; i < list.length; i++) {
       var r = list[i];
-      if (r.board === board && counts[r.no] != null) r.cell.textContent = fmt(counts[r.no]);
+      if (r.board !== board) continue;
+      if (counts[r.no] != null) r.cell.textContent = fmt(counts[r.no]);
+      else if (r.cell.textContent.trim() === "-") r.cell.textContent = "0";
     }
   }
 
