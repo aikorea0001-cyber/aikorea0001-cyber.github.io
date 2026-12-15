@@ -1,5 +1,5 @@
 # 공지사항·뉴스 관리자 페이지(Sveltia CMS) 설정
-# 로그인: 로그인 화면에서 "토큰으로 로그인(Sign In with Token)" → GitHub 개인 액세스 토큰 붙여넣기
+# 로그인: "GitHub으로 로그인" 버튼(Cloudflare Worker aik-cms-auth 경유) 또는 액세스 토큰
 # 글을 저장하면 content/ 아래 .md 파일이 main 브랜치에 커밋되고,
 # GitHub Actions(.github/workflows/build-boards.yml)가 게시판 HTML을 만들어 다시 커밋한다.
 
@@ -7,6 +7,7 @@ backend:
   name: github
   repo: aikorea0001-cyber/aikorea0001-cyber.github.io
   branch: main
+  base_url: https://aik-cms-auth.aik-cms-auth.workers.dev
   commit_messages:
     create: "게시판: {{collection}} 새 글 \"{{slug}}\""
     update: "게시판: {{collection}} 글 수정 \"{{slug}}\""
