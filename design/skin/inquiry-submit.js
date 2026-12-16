@@ -2,8 +2,6 @@
   /* GitHub Pages 판에서는 production/build_pages.py 가 Apps Script 웹 앱 주소를 넣는다. 비어 있으면 Node 서버의 /api/inquiries */
   /* 접수 + jacob.song@aik.co.kr 메일 전송 (aikorea0001 구글 계정의 '홈페이지 견적문의 메일') */
   const APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwoE-pqUOzlsecLTXOewXgBowG0j4Q1DsKMqv1-QVUGjmCLzoxfr1B9Su7jeGnrwDxS0w/exec";
-  /* 예전 접수처에도 그대로 한 부 보낸다(결과는 기다리지 않음) */
-  const LEGACY_SCRIPT = "https://script.google.com/macros/s/AKfycbxqWdVn7CK0HB7vSBH24Kqbhh-fIwPxHZ07_cgj7USRZWnKeFEllqXJIyLkQU-xD0FJ/exec";
   const field = (form, name) => form.elements.namedItem(name)?.value.trim() || "";
   const base64 = file => new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -19,7 +17,6 @@
       else body.files.push({name:value.name, type:value.type, data:await base64(value)});
     }
     const json = JSON.stringify(body);
-    fetch(LEGACY_SCRIPT,{method:"POST",body:json,headers:{"Content-Type":"text/plain;charset=utf-8"},keepalive:json.length<60000}).catch(()=>{});
     const response = await fetch(APPS_SCRIPT,{method:"POST",body:json,headers:{"Content-Type":"text/plain;charset=utf-8"}});
     const result = await response.json().catch(()=>({}));
     const status = result.error === "invalid_file" ? 422 : result.error === "rate_limited" ? 429 : result.error ? 500 : response.status;
