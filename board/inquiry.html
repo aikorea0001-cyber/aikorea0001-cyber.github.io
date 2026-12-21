@@ -396,11 +396,15 @@ jQuery(document).ready(function() {
       <label class="lb req" for="inqBiz">문의 분야</label>
       <select name="biz" id="inqBiz" data-req="문의 분야">
         <option value="">선택</option>
-        <option>하이테크 사업 (CESS, HVAC / Piping, 소방공사)</option>
-        <option>DC 액체냉각 솔루션</option>
         <option>Supermicro 서버</option>
+        <option>DC 액체냉각 솔루션</option>
         <option>물류 자동화 로봇</option>
-        <option>PLASMA, EQUIPMENT</option>
+        <optgroup label="하이테크 사업">
+          <option value="하이테크 사업 - CESS">CESS</option>
+          <option value="하이테크 사업 - HVAC / Piping">HVAC / Piping</option>
+          <option value="하이테크 사업 - 소방공사">소방공사</option>
+        </optgroup>
+        <option>시스템 사업 (PLASMA, EQUIPMENT 등)</option>
         <option>기타</option>
       </select>
     </div>

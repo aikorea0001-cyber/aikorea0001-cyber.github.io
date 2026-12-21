@@ -440,11 +440,15 @@ jQuery(document).ready(function() {
       <label class="lb req" for="inqBiz">Area of inquiry</label>
       <select name="biz" id="inqBiz" data-req="Area of inquiry">
         <option value="">Select</option>
-        <option>High-Tech Business (CESS, HVAC / Piping, Fire Safety)</option>
-        <option>DC Liquid Cooling</option>
         <option>Supermicro Servers</option>
+        <option>DC Liquid Cooling</option>
         <option>Logistics Automation Robots</option>
-        <option>PLASMA, EQUIPMENT</option>
+        <optgroup label="High-Tech Business">
+          <option value="High-Tech Business - CESS">CESS</option>
+          <option value="High-Tech Business - HVAC / Piping">HVAC / Piping</option>
+          <option value="High-Tech Business - Fire Safety">Fire Safety</option>
+        </optgroup>
+        <option>System Business (PLASMA, EQUIPMENT, etc.)</option>
         <option>Other</option>
       </select>
     </div>
