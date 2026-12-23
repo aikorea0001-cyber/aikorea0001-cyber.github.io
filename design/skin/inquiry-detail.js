@@ -59,11 +59,9 @@
       {k: "secondary", label: ["2차측 공급 온도와 ΔT", "Secondary side supply temperature and ΔT"], ph: ["서버로 들어가는 냉각수 쪽", "Coolant supplied to the servers"]},
       {k: "cert", label: ["요구 인증, 원산지 제한", "Certifications and origin restrictions"], ph: ["예: UL 필요, 원산지 제한 없음", "e.g. UL required, no origin restriction"]}
     ]},
-    {title: ["일정과 미팅", "Schedule and meeting"], items: [
+    {title: ["일정", "Schedule"], items: [
       {k: "order", label: ["CDU 발주 예정 시기", "Planned CDU order date"], ph: ["예: 2027년 3월", "e.g. March 2027"]},
-      {k: "delivery", label: ["현장 납품 희망 시기", "Required delivery date on site"], ph: ["예: 2027년 8월", "e.g. August 2027"]},
-      {k: "meeting", label: ["화상회의 가능 일정 (2~3개)", "Available times for a video call (2 or 3)"], ph: ["예: 1/5 오전, 1/7 오후", "e.g. Jan 5 AM, Jan 7 PM (with time zone)"]},
-      {k: "nda", label: ["NDA 체결", "NDA"], opts: [["필요 없음", "Not needed"], ["상세 협의 전에 필요", "Needed before detailed discussion"]]}
+      {k: "delivery", label: ["현장 납품 희망 시기", "Required delivery date on site"], ph: ["예: 2027년 8월", "e.g. August 2027"]}
     ]}
   ];
 
