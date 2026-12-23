@@ -48,7 +48,7 @@
       source:detailed ? "detail" : "quick", language:english ? "en" : "ko", kind:field(form,"kind"),
       company:field(form,"company"), name:field(form,"name"), email:detailed ? (field(form,"email1") ? field(form,"email1")+"@"+field(form,"email2") : "") : field(form,"email"),
       mobile:telephone("hp","hp"), phone:telephone("tel","tel"), area:field(form,"biz"), call_time:field(form,"call_time"),
-      message:field(form,"message"), consent:document.getElementById(detailed ? "inqAgree" : "aikQuickAgree").checked ? "yes" : ""
+      message:field(form,"message") + (window.aikInquiryDetail?.(form) || ""), consent:document.getElementById(detailed ? "inqAgree" : "aikQuickAgree").checked ? "yes" : ""
     };
     for (const [name,value] of Object.entries(payload)) data.set(name,value);
     const signature = [payload];

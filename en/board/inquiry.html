@@ -406,14 +406,15 @@ jQuery(document).ready(function() {
 
 <div id="inq">
 <h3 class="inq-title">Request a Quote</h3>
-<script defer src="../../design/skin/inquiry-submit.js"></script>
+<script defer src="../../design/skin/inquiry-submit.js?v=20261223"></script>
+<script defer src="../../design/skin/inquiry-detail.js?v=20261223"></script>
 
 <form id="inqForm" method="post" action="/api/inquiries" enctype="multipart/form-data" novalidate>
 <h4>Consent to Collection and Use of Personal Information</h4>
 <div class="terms" tabindex="0">
   AI KOREA Co., Ltd. (the "Company") collects and uses personal information as set out below in order to respond to quote, product and technical inquiries.
   <table>
-    <tr><th>Items collected</th><td>(Required) Company name, contact name, mobile number, email, message<br>(Optional) Phone number, attachments</td></tr>
+    <tr><th>Items collected</th><td>(Required) Company name, contact name, mobile number, email, message<br>(Additional for Supermicro server inquiries) Company information such as representative name and main phone number, end user, purpose, installation site<br>(Optional) Phone number, attachments</td></tr>
     <tr><th>Purpose of collection and use</th><td>Reviewing the inquiry, replying with quotes and advice, and contacting you for that reply</td></tr>
     <tr><th>Retention period</th><td>Kept for one year after the inquiry is closed, then destroyed without delay. Where applicable law requires retention, it is kept for the required period.</td></tr>
   </table>
@@ -488,6 +489,8 @@ jQuery(document).ready(function() {
     </div>
     <div></div>
   </div>
+
+  <div id="inqDetail"></div>
 
   <div class="row">
     <div><label class="lb" for="inqFile1">Attachment 1</label><input class="file" type="file" name="file1" id="inqFile1" accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.dwg,.zip">
