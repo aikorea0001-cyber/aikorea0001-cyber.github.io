@@ -367,7 +367,7 @@ jQuery(document).ready(function() {
 			var startSlide = 1;
 
 /* smc-slide-timing */
-			var slideHold = { 1: window.matchMedia('(min-width: 1024px)').matches ? 20000 : 10000 }, slideDefault = 5000, slideTimer = null;
+			var slideHold = { 1: window.matchMedia('(min-width: 1024px)').matches ? 19000 : 10000 }, slideDefault = 5000, slideTimer = null;
 			var slideSchedule = function(current) {
 				clearTimeout(slideTimer);
 				slideTimer = setTimeout(function() { j$('.mv_wrap .next').first().trigger('click'); }, slideHold[current] || slideDefault);
@@ -1071,6 +1071,6 @@ $J(function($) {
 })();
 </script>
 <!-- smc-quote-banner-end -->
-<script src="../../design/skin/hero-video.js?v=20261229"></script>
+<script src="../../design/skin/hero-video.js?v=20261229b"></script>
 </body>
 </html>
