@@ -1,7 +1,7 @@
 /* 메인 첫 슬라이드 배경 영상 (2026-12-29)
    넓은 화면에서만 영상을 불러오고, 휴대폰·데이터 절약·동작 줄이기 설정에서는 기존 사진을 그대로 쓴다. */
 (function () {
-  var src = document.currentScript.src.replace(/hero-video\.js.*$/, 'img/main/hero_bg.mp4?v=20261229b');
+  var src = document.currentScript.src.replace(/hero-video\.js.*$/, 'img/main/hero_bg.mp4?v=20261229c');
   var net = navigator.connection || {};
   if (!window.matchMedia('(min-width: 1024px)').matches ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches || net.saveData) return;
